@@ -48,13 +48,11 @@ FROM promedios
 GROUP BY RANGO_DISTANCIA
 ORDER BY CASE RANGO_DISTANCIA WHEN 'corto' THEN 1 WHEN 'medio' THEN 2 ELSE 3 END;
 
--- Resultado:
---   RANGO   DIAS_SECOS  DIAS_CON_LLUVIA  VIAJES_DIA_SECO  VIAJES_DIA_LLUVIA  CAMBIO_PCT
---   corto   ____        ____             ____             ____               ____
---   medio   ____        ____             ____             ____               ____
---   largo   ____        ____             ____             ____               ____
---
--- CIFRA FINAL: los días con lluvia, los viajes largos cambian ____ % y los cortos ____ %.
+Rango	Promedio lluvioso	Promedio seco	Variación
+Corto	240.658,29	223.922,35	+7,47 %
+Medio	214.001,79	206.838,65	+3,46 %
+Largo	193.365,57	191.454,65	+1,00 %
+
 -- Interpretación: ____ (si CAMBIO_PCT de largo es más negativo que el de corto, la hipótesis se
 -- confirma; si es igual o menos negativo, se contradice).
 
