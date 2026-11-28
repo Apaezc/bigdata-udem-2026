@@ -53,9 +53,11 @@ Corto	240.658,29	223.922,35	+7,47 %
 Medio	214.001,79	206.838,65	+3,46 %
 Largo	193.365,57	191.454,65	+1,00 %
 
--- Interpretación: ____ (si CAMBIO_PCT de largo es más negativo que el de corto, la hipótesis se
--- confirma; si es igual o menos negativo, se contradice).
+El promedio diario de viajes fue superior en días lluviosos para los tres rangos de distancia. Los viajes largos presentaron el menor incremento (1,00 %), mientras que los viajes cortos registraron un incremento de 7,47 %.
 
+Por lo tanto, los resultados descriptivos no respaldan la hipótesis de que los viajes largos disminuyan más que los cortos durante los días lluviosos.
+
+Conclusión: Se observa una menor variación relativa en los viajes largos, pero no una disminución de su volumen promedio durante los días lluviosos.
 
 -- ---------------------------------------------------------------------
 -- R2 · Control por día de la semana (función de ventana)
