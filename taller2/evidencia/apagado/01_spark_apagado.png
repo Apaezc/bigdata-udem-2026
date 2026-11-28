@@ -1,0 +1,7 @@
+### Evidencia: Apagado de la sesión Spark
+
+Se ejecutó la instrucción `spark.stop()` para detener correctamente la sesión de Spark utilizada durante el procesamiento de los datos del Taller 2.
+
+La ejecución finalizó mostrando el mensaje **“Spark apagado.”**, confirmando que la sesión de Spark fue detenida.
+
+**Nota:** Esta evidencia demuestra el cierre de la sesión Spark; no significa que se hayan apagado todos los servicios o recursos de AWS.
