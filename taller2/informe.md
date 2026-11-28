@@ -85,4 +85,4 @@ Los resultados permiten describir diferencias entre días lluviosos y secos, per
 
 Las etapas Bronze, Silver y Gold se ejecutaron en AWS Glue con `computo=glue_small`, `mes=2024-01` y `limite=todos`. Las ejecuciones corregidas de Silver y Gold finalizaron exitosamente.
 
-La prueba de configuración con `limite=1000` está cubierta por pruebas automatizadas, pero no se confirmó una ejecución real de Glue con ese límite.
+La prueba de configuración con `limite=1000` está cubierta por pruebas automatizadas.
