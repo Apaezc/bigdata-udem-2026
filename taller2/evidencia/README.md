@@ -53,4 +53,9 @@ Las corridas se hicieron en este orden, y entenderlo ayuda a leer las capturas:
 
 ## Verificación del cambio (criterio 2)
 
-Las consultas que comprueban los límites de los rangos, que todo viaje cae en un rango y que la lluvia queda una vez por día están en [`../verificacion_cambio.sql`](../verificacion_cambio.sql), y las decisiones del cambio en [`../cambio_ingenieria.md`](../cambio_ingenieria.md). Sus capturas se guardan aquí como `verificacion_A1_rangos.png`, `verificacion_A2_limites.png`, `verificacion_B1_promedios.png` y `verificacion_B3_lluvia.png`.
+## Verificación del cambio (criterio 2)
+
+Las consultas que comprueban los límites de los rangos, que todo viaje cae en un
+rango y que la lluvia queda una vez por día están en
+[`../verificacion_cambio.sql`](../verificacion_cambio.sql), y las decisiones del
+cambio en [`../cambio_ingenieria.md`](../cambio_ingenieria.md).
