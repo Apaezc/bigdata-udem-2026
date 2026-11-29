@@ -49,4 +49,8 @@ Las corridas se hicieron en este orden, y entenderlo ayuda a leer las capturas:
 ## Dos avisos sobre los nombres
 
 - **`conciliacion_bronze_lotes.jpeg` no es lo que dice su nombre.** No muestra los lotes de bronze: es una consulta de Snowsight sobre `BIGDATA.DEV.EQUIPO_4_RANGO_DISTANCIA` que devuelve 93 filas, 19 650 023 viajes y 31 días. Es la misma consulta y el mismo resultado que `snowflake_carga.jpeg`, así que las dos capturas prueban lo mismo. Los lotes de bronze del estado final no tienen captura propia; su conteo está escrito y comentado en la PARTE 1.1 de `conciliacion.sql`, y la tabla de control los respalda.
-- **`apagado/README.md.`** tiene un punto de más al final del nombre. Así GitHub no lo reconoce como markdown y lo muestra sin formato.
+- **`apagado/README.md.`** tenía un punto de más al final del nombre: GitHub no lo reconocía como markdown y, en Windows, impedía clonar o actualizar el repositorio (`invalid path`). Ya se renombró a `apagado/README.md`.
+
+## Verificación del cambio (criterio 2)
+
+Las consultas que comprueban los límites de los rangos, que todo viaje cae en un rango y que la lluvia queda una vez por día están en [`../verificacion_cambio.sql`](../verificacion_cambio.sql), y las decisiones del cambio en [`../cambio_ingenieria.md`](../cambio_ingenieria.md). Sus capturas se guardan aquí como `verificacion_A1_rangos.png`, `verificacion_A2_limites.png`, `verificacion_B1_promedios.png` y `verificacion_B3_lluvia.png`.

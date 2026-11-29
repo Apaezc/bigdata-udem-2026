@@ -2,7 +2,7 @@
 
 **Pregunta:** en enero de 2024, ¿los viajes largos (5 millas o más) disminuyen más que los cortos (menos de 2 millas) los días con lluvia en NYC?
 
-**Equipo:** Andrea Páez Cardona (anfitriona, Modeladora SQL) · Manuela Restrepo Céspedes (Operadora cloud y calidad) · Ana María Montealegre · Julián Olaya
+**Equipo:** Andrea Páez Cardona (anfitriona, Modeladora SQL) · Manuela Restrepo Céspedes (Operadora cloud y calidad) · Ana María Montealegre (Analista de negocio y cumplimiento) · Julián Olaya (Ingeniero de datos)
 **Entorno:** dev · **Mes:** 2024-01 · **Cómputo:** `glue_small` · **Límite:** `todos`
 **Tabla del equipo:** gold `equipo_4_rango_distancia` → `BIGDATA.DEV.EQUIPO_4_RANGO_DISTANCIA`
 
@@ -212,8 +212,8 @@ Tres reglas que no detectaron nada también se reportan: dicen que el dato vení
 
 ## 5. Pipeline y reproducibilidad
 
-El DAG `pipeline_taxi` corrió completo en el Airflow del Code Editor de la cuenta de la anfitriona, en dev, con `computo = glue_small`, `limite = todos` y `mes = 2024-01`, y las cuatro tareas (`correr_bronze`, `correr_silver`, `correr_gold`, `cargar_snowflake`) terminaron en `success`. El cambio del equipo —`agregar_metadatos` en `bronze.py`, `deduplicar` en `silver.py`, `equipo_4_rango_distancia` en `gold.py` y `DDL_EQUIPO_4_RANGO_DISTANCIA` en `carga.py`— entró a `main` por el **pull request #4** (`Apaezc/t2-equipo-4`), con la aprobación de otro integrante y los cinco checks del CI en verde. En local, `make test` deja Ruff y la suite completa en verde —421 pruebas aprobadas y 1 omitida—, con las de `agregar_metadatos` y `deduplicar` en `OK`.
+El DAG `pipeline_taxi` corrió completo en el Airflow del Code Editor de la cuenta de la anfitriona, en dev, con `computo = glue_small`, `limite = todos` y `mes = 2024-01`, y las cuatro tareas (`correr_bronze`, `correr_silver`, `correr_gold`, `cargar_snowflake`) terminaron en `success`. El cambio del equipo —`agregar_metadatos` en `bronze.py`, `deduplicar` en `silver.py`, `equipo_4_rango_distancia` en `gold.py` y `DDL_EQUIPO_4_RANGO_DISTANCIA` en `carga.py`— entró a `main` por el **pull request #4** (`Apaezc/t2-equipo-4`), con los cinco checks del CI en verde; lo fusionó otro integrante (Ana María Montealegre), pero sin dejar una aprobación formal en **Review changes > Approve**. La documentación del cambio —decisiones de umbrales, límites, nulos y grano, y sus consultas de verificación— entró después por un PR propio del ingeniero de datos, revisado y aprobado por otro integrante: [`cambio_ingenieria.md`](cambio_ingenieria.md) y [`verificacion_cambio.sql`](verificacion_cambio.sql). En local, `make test` deja Ruff y la suite completa en verde —421 pruebas aprobadas y 1 omitida—, con las de `agregar_metadatos` y `deduplicar` en `OK`.
 
-> **Dos capturas que faltan en `evidencia/`:** el PR #4 con los cinco checks en verde y la aprobación, y el job de Glue terminado en la consola de AWS. Si el PR #4 no quedó con aprobación o con algún check en rojo, hay que corregir la frase de arriba antes de entregar.
+> **Dos capturas que faltan en `evidencia/`:** el PR #4 con los cinco checks en verde, y el job de Glue terminado en la consola de AWS de la anfitriona.
 
 La tabla `BIGDATA.DEV.EQUIPO_4_RANGO_DISTANCIA` se creó a mano en Snowsight con el `CREATE TABLE` de `carga.py`, como exige el pipeline.
