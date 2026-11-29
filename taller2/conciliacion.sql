@@ -18,7 +18,7 @@
 
 -- =====================================================================
 -- PARTE 0 · Tabla de Athena para el gold del equipo (una sola vez, en Athena)
--- Reemplazar <CUENTA> por el número de la cuenta de AWS de la anfitriona (12 dígitos), igual que
+-- Reemplazar 015962475040 por el número de la cuenta de AWS de la anfitriona (12 dígitos), igual que
 -- en curso/clase07/athena/01_tablas.sql. Solo lee los Parquet: no copia ni cambia nada.
 -- =====================================================================
 CREATE EXTERNAL TABLE IF NOT EXISTS bigdata_lake.dev_gold_equipo_4_rango_distancia (
@@ -31,7 +31,7 @@ CREATE EXTERNAL TABLE IF NOT EXISTS bigdata_lake.dev_gold_equipo_4_rango_distanc
 )
 PARTITIONED BY (mes string)
 STORED AS PARQUET
-LOCATION 's3://bigdata-lake-<CUENTA>-us-east-2/dev/gold/equipo_4_rango_distancia/'
+LOCATION 's3://bigdata-lake-015962475040-us-east-2/dev/gold/equipo_4_rango_distancia/'
 TBLPROPERTIES (
   'projection.enabled'            = 'true',
   'projection.mes.type'           = 'date',
@@ -39,7 +39,7 @@ TBLPROPERTIES (
   'projection.mes.range'          = '2024-01,2024-12',
   'projection.mes.interval'       = '1',
   'projection.mes.interval.unit'  = 'MONTHS',
-  'storage.location.template'     = 's3://bigdata-lake-<CUENTA>-us-east-2/dev/gold/equipo_4_rango_distancia/mes=${mes}/'
+  'storage.location.template'     = 's3://bigdata-lake-015962475040-us-east-2/dev/gold/equipo_4_rango_distancia/mes=${mes}/'
 );
 
 
@@ -199,10 +199,27 @@ USE DATABASE BIGDATA;
 -- 4.1 Último registro por (TABLA, CAPA, MES): reprocesar no borra la historia.
 SELECT TABLA, CAPA, MES, FILAS, LEIDAS, COMPUTO, LIMITE, REPROCESAR, INICIO
 FROM BIGDATA.CONTROL_DEV.WATERMARK
-WHERE MES = '2024-01' OR MES IS NULL
+WHERE MES IN ('2024-01', 'sin_mes')
 QUALIFY ROW_NUMBER() OVER (PARTITION BY TABLA, CAPA, MES ORDER BY INICIO DESC) = 1
 ORDER BY CAPA, TABLA;
--- Resultado: (pegar la tabla)
+-- Resultado: 10 filas, todas con COMPUTO = glue_small, LIMITE = todos, REPROCESAR = TRUE.
+--   TABLA                     CAPA        MES       FILAS       LEIDAS
+--   clima                     bronze      2024-01          31           31
+--   fhvhv                     bronze      2024-01  19 663 930   19 663 930
+--   taxi_zones                bronze      sin_mes         265          265
+--   equipo_4_rango_distancia  gold        2024-01          93   19 650 023
+--   tarifa_por_milla_barrio   gold        2024-01         744   19 650 023
+--   clima                     silver      2024-01          31           62
+--   fhvhv                     silver      2024-01  19 650 023   39 327 860
+--   taxi_zones                silver      sin_mes         265          530
+--   equipo_4_rango_distancia  snowflake   2024-01          93           93
+--   tarifa_por_milla_barrio   snowflake   2024-01         744          744
+-- El filtro va con MES IN ('2024-01','sin_mes') y no con MES IS NULL: las zonas se registran
+-- con el texto 'sin_mes', así que con el filtro de nulos esa fila no aparece.
+-- LEIDAS de silver/fhvhv es la prueba de la deduplicación: silver leyó los dos lotes de bronze
+-- (2 x 19 663 930 = 39 327 860) y escribió 19 650 023, es decir, quitó un lote entero de copias
+-- (19 663 930) más los 13 907 descartes de 1.2. Lo mismo en las tablas de referencia: clima leyó
+-- 62 y escribió 31, taxi_zones leyó 530 y escribió 265.
 -- Interpretación: FILAS de silver/fhvhv = filas_silver de 1.3; FILAS de gold/<tabla> = filas_gold
 -- de 2.1 (en gold, FILAS cuenta grupos, no viajes).
 
